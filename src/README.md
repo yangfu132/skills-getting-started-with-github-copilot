@@ -30,7 +30,19 @@ A super simple FastAPI application that allows students to view and sign up for 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity (400 if already signed up or activity is full) |
+| DELETE | `/activities/{activity_name}/participants?email=student@mergington.edu` | Unregister a student from an activity (404 if not signed up)    |
+
+## Running Tests
+
+From the repository root:
+
+```
+pip install -r requirements.txt
+python -m pytest
+```
+
+Tests live in the top-level `tests/` directory and follow the Arrange-Act-Assert pattern.
 
 ## Data Model
 
